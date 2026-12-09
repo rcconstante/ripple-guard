@@ -20,14 +20,19 @@
     "logs": "forge logs"
   },
   "dependencies": {
-    "@forge/api": "^8.4.0",
-    "@forge/kvs": "^2.1.1",
-    "@forge/llm": "^1.0.9",
+    "@forge/api": "^8.6.0",
+    "@forge/kvs": "^2.1.4",
+    "@forge/llm": "^1.1.1",
     "@forge/resolver": "^2.0.2"
   },
   "devDependencies": {
-    "@types/node": "^24.19.2",
-    "oxlint": "^1.91.0",
-    "typescript": "~5.9.2"
+    "@types/node": "^24.19.4",
+    "oxlint": "^1.97.0",
+    "typescript": "~7.0.2"
+  },
+  "overrides": {
+    "@forge/manifest": {
+      "glob": "14.0.9"
+    }
   }
 }

@@ -68,7 +68,7 @@ function ExplorerView({ view }: { view: ImpactGraphView }) {
           nodes={nodes}
           edges={edges}
           nodeTypes={nodeTypes}
-          colorMode={dark ? 'dark' : 'light'}
+          forceColorMode={dark ? 'dark' : 'light'}
           fitView
           fitViewOptions={{ padding: 0.12 }}
           minZoom={0.3}
