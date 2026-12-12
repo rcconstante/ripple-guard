@@ -17,7 +17,13 @@
 
 [Open the demo MP4](https://raw.githubusercontent.com/rcconstante/ripple-guard/main/website/public/rippleguard-demo.mp4) (4:21, with narration and captions) · [Watch on YouTube](https://youtu.be/0NEaJ8ICcg0)
 
-The demo follows a fictional customer promise from Confluence through a Jira due date change, the Impact Explorer, a confirmed mitigation Task, and read-only Rovo and MCP queries. The risk and its evidence appear around 1:41, Rovo around 3:07, and MCP around 3:39.
+The demo follows a fictional customer promise from Confluence to a Jira due date change and a reviewed mitigation Task. Jump directly to the part you want to see.
+
+- [1:41 · Risk evidence](https://youtu.be/0NEaJ8ICcg0?t=101) shows the promised date and the new Jira due date.
+- [2:07 · Teamwork Graph](https://youtu.be/0NEaJ8ICcg0?t=127) shows related Jira work separately from confirmed links.
+- [2:35 · Mitigation](https://youtu.be/0NEaJ8ICcg0?t=155) shows the owner reviewing and confirming a Jira Task.
+- [3:07 · Rovo](https://youtu.be/0NEaJ8ICcg0?t=187) shows the agent explaining a risk and declining a due date change.
+- [3:39 · MCP](https://youtu.be/0NEaJ8ICcg0?t=219) shows the read-only tools in an external client.
 
 ## What RippleGuard does
 
