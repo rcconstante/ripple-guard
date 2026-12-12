@@ -4,10 +4,18 @@
   <p><strong>See which customer promises are at risk when Jira work changes.</strong></p>
   <p>Atlassian Codegeist 2026 · Apps for Business Teams</p>
   <p>
+    <img src="https://img.shields.io/badge/Forge-0052CC?logo=atlassian&logoColor=white" alt="Atlassian Forge">
+    <img src="https://img.shields.io/badge/Jira_Cloud-0052CC?logo=jira&logoColor=white" alt="Jira Cloud">
+    <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
+    <img src="https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB" alt="React">
+    <img src="https://img.shields.io/badge/Vite-5637CB?logo=vite&logoColor=white" alt="Vite">
+    <img src="https://img.shields.io/badge/Tailwind_CSS-067494?logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
+    <img src="https://img.shields.io/badge/Rovo-5B21B6?logo=atlassian&logoColor=white" alt="Rovo">
+  </p>
+  <p>
     <a href="#watch-the-demo">Watch the demo</a> ·
     <a href="#judge-walkthrough">Judge walkthrough</a> ·
-    <a href="#run-from-source">Run from source</a> ·
-    <a href="#tech-stack">Tech stack</a>
+    <a href="#run-from-source">Run from source</a>
   </p>
 </div>
 
@@ -110,15 +118,9 @@ You can run the [automated tests](#automated-tests) without a Jira site. See the
 
 The [MIT License](LICENSE) covers the RippleGuard source code and documentation. It excludes the project logos, brand artwork, and demo media. Third-party materials retain their original licenses.
 
-## Tech stack
+## Architecture and permissions
 
-![Atlassian Forge](https://img.shields.io/badge/Forge-0052CC?logo=atlassian&logoColor=white)
-![Jira Cloud](https://img.shields.io/badge/Jira_Cloud-0052CC?logo=jira&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
-![Vite](https://img.shields.io/badge/Vite-5637CB?logo=vite&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-067494?logo=tailwindcss&logoColor=white)
-![Rovo](https://img.shields.io/badge/Rovo-5B21B6?logo=atlassian&logoColor=white)
+Jira changes trigger Forge to recalculate the risk for linked active commitments. The risk engine compares dates in UTC and applies fixed rules. Forge LLM can explain the evidence in plain language. The dashboard, issue panel, Rovo agent, and MCP tools use the same permission checks. A commitment is visible only when the caller can read every linked Jira issue.
 
 | Layer | Technology |
 | --- | --- |
@@ -126,10 +128,6 @@ The [MIT License](LICENSE) covers the RippleGuard source code and documentation.
 | Runtime and storage | Forge functions and resolvers on Node.js 24, Forge KVS |
 | Jira integration | Jira REST API and the Jira issue-updated event |
 | Context and assistant | Teamwork Graph, Forge LLM for evidence-grounded wording, Rovo agent and skill, and Forge MCP |
-
-## Architecture and permissions
-
-Jira changes trigger Forge to recalculate the risk for linked active commitments. The risk engine compares dates in UTC and applies fixed rules. Forge LLM can explain the evidence in plain language. The dashboard, issue panel, Rovo agent, and MCP tools use the same permission checks. A commitment is visible only when the caller can read every linked Jira issue.
 
 - [Codegeist submission rules](https://codegeist2026.devpost.com/rules)
 
