@@ -106,6 +106,10 @@ For live development, run `npm run dev` and `npm run tunnel` in separate termina
 
 You can run the [automated tests](#automated-tests) without a Jira site. See the [contributor guide](CONTRIBUTING.md) for setup instructions and pull request checks. Use [GitHub issues](https://github.com/rcconstante/ripple-guard/issues) for general problems. [Report security problems privately](SECURITY.md).
 
+## License
+
+The [MIT License](LICENSE) covers the RippleGuard source code and documentation. It excludes the project logos, brand artwork, and demo media. Third-party materials retain their original licenses.
+
 ## Tech stack
 
 ![Atlassian Forge](https://img.shields.io/badge/Forge-0052CC?logo=atlassian&logoColor=white)

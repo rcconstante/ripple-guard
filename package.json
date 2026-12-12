@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "RippleGuard: Jira-first Atlassian Forge app that flags when Jira changes put documented customer commitments at risk.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "engines": {
     "node": ">=24"
   },
