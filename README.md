@@ -91,7 +91,7 @@ Run `npm test` with Node.js 24 after installing dependencies. This runs the [tes
 
 ### Deploy from source
 
-Repository contributors can deploy the registered app as-is. To deploy an independent copy with your own Forge account, run `forge register` once from the repository root. It assigns a new app ID to your local manifest. Use that ID for your own deployments and MCP URL.
+If you have access to the registered Forge app, you can deploy it with the existing app ID. To deploy an independent copy with your own Forge account, run `forge register` once from the repository root. It assigns a new app ID to your local manifest. Use that ID for your own deployments and MCP URL.
 
 ```bash
 forge deploy --environment development
@@ -101,6 +101,10 @@ forge install --environment development --product Jira --site YOUR-SITE.atlassia
 For an Atlassian demo site with Rovo, use `forge site provision` and substitute the returned site in the install command. For an existing installation that requires new scope consent, add `--upgrade` to the install command. [Forge demo site guide](https://developer.atlassian.com/platform/forge/provision-a-demo-development-site/)
 
 For live development, run `npm run dev` and `npm run tunnel` in separate terminals, then open the installed app in Jira.
+
+## Contributing
+
+You can run the [automated tests](#automated-tests) without a Jira site. See the [contributor guide](CONTRIBUTING.md) for setup instructions and pull request checks. Use [GitHub issues](https://github.com/rcconstante/ripple-guard/issues) for general problems. [Report security problems privately](SECURITY.md).
 
 ## Tech stack
 
