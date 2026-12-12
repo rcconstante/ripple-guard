@@ -13,8 +13,9 @@
     "tunnel": "forge tunnel",
     "build": "npm --prefix static/rippleguard-ui run build",
     "typecheck": "tsc --noEmit && npm --prefix static/rippleguard-ui run typecheck",
-    "lint": "oxlint src && npm --prefix static/rippleguard-ui run lint && forge lint",
-    "check": "npm run typecheck && npm run lint && npm run build",
+    "test": "tsc -p tests && node --test \".test-build/tests/*.test.js\"",
+    "lint": "oxlint src tests && npm --prefix static/rippleguard-ui run lint && forge lint",
+    "check": "npm run typecheck && npm test && npm run lint && npm run build",
     "deploy": "npm run build && forge deploy",
     "deploy:install": "npm run deploy && forge install --upgrade",
     "logs": "forge logs"

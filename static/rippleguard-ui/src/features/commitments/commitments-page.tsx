@@ -48,7 +48,7 @@ export function CommitmentsPage() {
       <PageHeader
         title="Commitments"
         description="Customer and partner promises, the evidence behind them, and the Jira work that delivers them."
-        actions={newButton}
+        actions={state.status === 'success' && state.data.commitments.length === 0 ? null : newButton}
       />
 
       <div className="flex items-center gap-3">
@@ -77,12 +77,15 @@ export function CommitmentsPage() {
           <LiveMessage message={`Showing ${rows.length} ${filterLabel.toLowerCase()} commitments`} />
           {state.data.commitments.length === 0 ? (
             <EmptyState
-              title="No commitments yet"
-              description="Create the first one: a title, the customer, the promised date, a source link with a short excerpt, and the Jira issues that deliver it."
+              title="No commitments to show"
+              description="Record the customer’s promise and link the Jira issues that deliver it. To see a saved commitment here, you need access to every linked issue."
               action={newButton}
             />
           ) : rows.length === 0 ? (
-            <EmptyState title={`No ${filterLabel.toLowerCase()} commitments`} />
+            <EmptyState
+              title={`No ${filterLabel.toLowerCase()} commitments`}
+              description="Choose All under Lifecycle to see the commitments you can access."
+            />
           ) : (
             <CommitmentsTable
               commitments={rows}

@@ -144,6 +144,7 @@ function CommitmentForm({ mode, id, initial, backTo, backLabel }: CommitmentForm
   const host = siteHost(siteUrl)
   const formId = useId()
   const [values, setValues] = useState<FormValues>(initial)
+  const [issueQuery, setIssueQuery] = useState('')
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
   const [formError, setFormError] = useState<AppError | null>(null)
   const [submitting, setSubmitting] = useState(false)
@@ -161,7 +162,7 @@ function CommitmentForm({ mode, id, initial, backTo, backLabel }: CommitmentForm
 
     const unreadable = values.issues.filter((issue) => !issue.readable)
     const input = toInput(values)
-    const errors = validateCommitment(input, host)
+    const errors = validateCommitment(input, host, issueQuery)
     if (unreadable.length > 0 && !errors.linkedIssueIds) {
       errors.linkedIssueIds = 'Remove issues you can no longer view before saving.'
     }
@@ -189,7 +190,7 @@ function CommitmentForm({ mode, id, initial, backTo, backLabel }: CommitmentForm
     setFormError(result.error)
   }
 
-  const excerptLength = values.evidenceExcerpt.trim().length
+  const excerptLength = [...values.evidenceExcerpt.trim()].length
 
   return (
     <div className="flex flex-col gap-6">
@@ -197,7 +198,7 @@ function CommitmentForm({ mode, id, initial, backTo, backLabel }: CommitmentForm
         title={mode === 'create' ? 'New commitment' : 'Edit commitment'}
         description={
           mode === 'create'
-            ? 'Record a customer or partner promise and the Jira work that delivers it.'
+            ? 'Enter the promise, then link the Jira work that delivers it. All fields are required.'
             : 'Changing the date, source, excerpt or linked issues recalculates the risk.'
         }
         eyebrow={
@@ -219,15 +220,15 @@ function CommitmentForm({ mode, id, initial, backTo, backLabel }: CommitmentForm
         <Field
           id={`${formId}-title`}
           label="Title"
-          help={`What was promised, in ${LIMITS.title.min}–${LIMITS.title.max} characters.`}
+          help={`Describe what the customer will receive in ${LIMITS.title.min}–${LIMITS.title.max} characters.`}
           error={fieldErrors.title}
         >
           {(props) => (
             <Input
               {...props}
               value={values.title}
+              placeholder="Enterprise single sign-on for Acme"
               onChange={(e) => set('title', e.target.value)}
-              maxLength={LIMITS.title.max + 20}
               autoComplete="off"
             />
           )}
@@ -237,15 +238,15 @@ function CommitmentForm({ mode, id, initial, backTo, backLabel }: CommitmentForm
           <Field
             id={`${formId}-customerLabel`}
             label="Customer"
-            help="A plain label for the customer or partner."
+            help="Use a name your team will recognize."
             error={fieldErrors.customerLabel}
           >
             {(props) => (
               <Input
                 {...props}
                 value={values.customerLabel}
+                placeholder="Acme Corp"
                 onChange={(e) => set('customerLabel', e.target.value)}
-                maxLength={LIMITS.customerLabel.max + 20}
                 autoComplete="off"
               />
             )}
@@ -253,7 +254,7 @@ function CommitmentForm({ mode, id, initial, backTo, backLabel }: CommitmentForm
           <Field
             id={`${formId}-promisedDate`}
             label="Promised date"
-            help="The date written in the promise. Compared in UTC."
+            help="Use the date agreed with the customer. Dates are compared in UTC."
             error={fieldErrors.promisedDate}
           >
             {(props) => (
@@ -262,7 +263,7 @@ function CommitmentForm({ mode, id, initial, backTo, backLabel }: CommitmentForm
                 type="date"
                 value={values.promisedDate}
                 onChange={(e) => set('promisedDate', e.target.value)}
-                className="w-48"
+                className="max-w-48"
               />
             )}
           </Field>
@@ -271,7 +272,7 @@ function CommitmentForm({ mode, id, initial, backTo, backLabel }: CommitmentForm
         <Field
           id={`${formId}-sourceUrl`}
           label="Source link"
-          help={`An https:// link on this Atlassian site${host ? ` (${host})` : ''}, such as the Confluence page or Jira issue where the promise is written. RippleGuard stores the link but never reads its content.`}
+          help={`Paste the HTTPS link to the Jira issue or Confluence page on ${host ?? 'this site'} where the promise was made. RippleGuard saves the link without reading the page.`}
           error={fieldErrors.sourceUrl}
         >
           {(props) => (
@@ -281,7 +282,7 @@ function CommitmentForm({ mode, id, initial, backTo, backLabel }: CommitmentForm
               inputMode="url"
               value={values.sourceUrl}
               onChange={(e) => set('sourceUrl', e.target.value)}
-              placeholder={host ? `https://${host}/wiki/…` : 'https://…'}
+              placeholder={host ? `https://${host}/browse/PROJ-123` : 'https://…'}
               autoComplete="off"
             />
           )}
@@ -290,12 +291,11 @@ function CommitmentForm({ mode, id, initial, backTo, backLabel }: CommitmentForm
         <Field
           id={`${formId}-evidenceExcerpt`}
           label={EVIDENCE_LABELS.recordedExcerpt}
-          help="Copy the sentence that states the promise. User-attested evidence; not independently verified."
+          help={`Copy the promise in ${LIMITS.evidenceExcerpt.min}–${LIMITS.evidenceExcerpt.max} characters. RippleGuard doesn’t verify the text. Anyone who can view all linked issues can read this excerpt, even without access to the source page.`}
           error={fieldErrors.evidenceExcerpt}
           trailing={
             <span
               className={excerptLength > LIMITS.evidenceExcerpt.max ? 'text-destructive' : 'text-muted-foreground'}
-              aria-live="polite"
             >
               {excerptLength}/{LIMITS.evidenceExcerpt.max}
             </span>
@@ -305,20 +305,25 @@ function CommitmentForm({ mode, id, initial, backTo, backLabel }: CommitmentForm
             <Textarea
               {...props}
               value={values.evidenceExcerpt}
+              placeholder="We’ll enable single sign-on for Acme by November 26."
               onChange={(e) => set('evidenceExcerpt', e.target.value)}
               rows={5}
             />
           )}
         </Field>
 
-        <div id={`${formId}-linkedIssueIds`} tabIndex={-1} className="outline-none">
-          <IssuePicker
-            issues={values.issues}
-            onChange={(issues) => set('issues', issues)}
-            error={fieldErrors.linkedIssueIds}
-            disabled={submitting}
-          />
-        </div>
+        <IssuePicker
+          inputId={`${formId}-linkedIssueIds`}
+          query={issueQuery}
+          onQueryChange={(query) => {
+            setIssueQuery(query)
+            setFieldErrors((prev) => ({ ...prev, linkedIssueIds: undefined }))
+          }}
+          issues={values.issues}
+          onChange={(issues) => set('issues', issues)}
+          error={fieldErrors.linkedIssueIds}
+          disabled={submitting}
+        />
 
         <div className="flex flex-wrap items-center gap-2 border-t pt-6">
           <Button type="submit" disabled={submitting}>
@@ -339,6 +344,7 @@ function CommitmentForm({ mode, id, initial, backTo, backLabel }: CommitmentForm
 
 interface FieldControlProps {
   id: string
+  required: true
   'aria-describedby': string
   'aria-invalid': boolean
 }
@@ -368,6 +374,7 @@ function Field({
       </div>
       {children({
         id,
+        required: true,
         'aria-describedby': [help ? helpId : null, error ? errorId : null].filter(Boolean).join(' '),
         'aria-invalid': Boolean(error),
       })}

@@ -6,6 +6,7 @@ static/*/build/
 static/*/dist/
 *.tsbuildinfo
 coverage/
+.test-build/
 
 # Secrets (never commit API tokens)
 .env

@@ -48,8 +48,8 @@ export function DashboardPage() {
     <div className="flex flex-col gap-6">
       <PageHeader
         title="Impact Dashboard"
-        description="Active customer commitments and their current risk, calculated from the linked Jira work."
-        actions={newButton}
+        description="RippleGuard automatically checks linked Jira due date and status changes. Reopen this dashboard to see the latest results. No alerts are sent."
+        actions={state.status === 'success' && active.length === 0 ? null : newButton}
       />
 
       {state.status === 'loading' ? (
@@ -78,13 +78,14 @@ export function DashboardPage() {
 
           {active.length === 0 ? (
             <EmptyState
-              title="No active commitments yet"
-              description="Record a customer promise and link the Jira work that delivers it. RippleGuard will flag it when that work slips past the promised date."
+              title="No active commitments to show"
+              description="Start with a promise and one Jira issue. Copy the source link, the sentence with the promised date, and the issue key. After you save, you’ll see how the Jira due date compares."
               action={newButton}
             />
           ) : rows.length === 0 ? (
             <EmptyState
-              title={`No ${filter ? RISK_LABELS[filter] : ''} commitments`}
+              title={`No commitments marked “${filter ? RISK_LABELS[filter] : ''}”`}
+              description="Clear the filter to see all active commitments you can access."
               action={
                 <Button variant="outline" size="sm" onClick={() => setFilter(null)}>
                   Clear filter

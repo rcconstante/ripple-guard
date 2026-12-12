@@ -1,4 +1,4 @@
-import { useId, useState, type KeyboardEvent } from 'react'
+import { useState, type KeyboardEvent } from 'react'
 import { Loader2Icon, PlusIcon, XIcon } from 'lucide-react'
 import { DateText } from '@/components/date-text'
 import { ExternalLink } from '@/components/external-link'
@@ -24,17 +24,18 @@ export interface PickedIssue {
 }
 
 interface IssuePickerProps {
+  inputId: string
+  query: string
+  onQueryChange: (query: string) => void
   issues: PickedIssue[]
   onChange: (issues: PickedIssue[]) => void
   error?: string
   disabled?: boolean
 }
 
-export function IssuePicker({ issues, onChange, error, disabled }: IssuePickerProps) {
-  const inputId = useId()
+export function IssuePicker({ inputId, query, onQueryChange, issues, onChange, error, disabled }: IssuePickerProps) {
   const helpId = `${inputId}-help`
   const errorId = `${inputId}-error`
-  const [query, setQuery] = useState('')
   const [looking, setLooking] = useState(false)
   const [lookupError, setLookupError] = useState<string | null>(null)
   const [announcement, setAnnouncement] = useState('')
@@ -69,7 +70,7 @@ export function IssuePicker({ issues, onChange, error, disabled }: IssuePickerPr
         url: found.url,
       },
     ])
-    setQuery('')
+    onQueryChange('')
     setAnnouncement(`Added ${found.key}`)
   }
 
@@ -91,8 +92,8 @@ export function IssuePicker({ issues, onChange, error, disabled }: IssuePickerPr
     <fieldset className="flex flex-col gap-2" disabled={disabled}>
       <legend className="text-sm font-medium">Linked Jira issues</legend>
       <p id={helpId} className="text-sm text-muted-foreground">
-        Add 1–{LIMITS.linkedIssues.max} existing issues by key (e.g. PROJ-123) or by their link on this site. You must
-        be able to view each issue.
+        Add 1–{LIMITS.linkedIssues.max} issues you can view, one at a time. Paste a key or Jira link and press Enter or
+        choose Add. A source link alone won’t link an issue.
       </p>
       <div className="flex gap-2">
         <Label htmlFor={inputId} className="sr-only">
@@ -102,11 +103,13 @@ export function IssuePicker({ issues, onChange, error, disabled }: IssuePickerPr
           id={inputId}
           value={query}
           onChange={(event) => {
-            setQuery(event.target.value)
+            onQueryChange(event.target.value)
             setLookupError(null)
           }}
           onKeyDown={onKeyDown}
-          placeholder="Issue key or URL"
+          placeholder="PROJ-123 or Jira issue URL"
+          readOnly={looking}
+          aria-required={issues.length === 0}
           aria-describedby={describedBy}
           aria-invalid={Boolean(lookupError || error)}
           disabled={disabled || full}
@@ -120,7 +123,7 @@ export function IssuePicker({ issues, onChange, error, disabled }: IssuePickerPr
       </div>
       {full ? <p className="text-sm text-muted-foreground">Maximum of {LIMITS.linkedIssues.max} issues reached.</p> : null}
       {lookupError || error ? (
-        <p id={errorId} className="text-sm text-destructive">
+        <p id={errorId} role="alert" className="text-sm text-destructive">
           {lookupError ?? error}
         </p>
       ) : null}
@@ -153,6 +156,7 @@ export function IssuePicker({ issues, onChange, error, disabled }: IssuePickerPr
                 type="button"
                 variant="ghost"
                 size="icon-sm"
+                disabled={looking}
                 onClick={() => remove(issue)}
                 aria-label={`Remove ${issue.key ?? 'unreadable issue'}`}
               >

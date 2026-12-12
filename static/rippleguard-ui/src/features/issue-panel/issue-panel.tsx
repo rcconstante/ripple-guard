@@ -51,7 +51,13 @@ export function IssuePanel() {
 
   const { commitments } = state.data
   if (commitments.length === 0) {
-    return <EmptyState title="No commitments are linked to this issue." className="py-6" />
+    return (
+      <EmptyState
+        title="No linked commitments to show"
+        description="To link this issue, copy its key and add it to a commitment in Apps → RippleGuard. You’ll only see commitments when you can view all their linked issues."
+        className="py-6"
+      />
+    )
   }
 
   return (
