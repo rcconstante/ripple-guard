@@ -23,6 +23,8 @@ The demo follows a fictional customer promise from Confluence through a Jira due
 
 A delivery date can move in Jira while the customer promise stays buried in a document. RippleGuard ties a recorded promise to the Jira issues that deliver it and shows what changed, which promise it affects, and why.
 
+**Do I need to run a check?** RippleGuard automatically recalculates risk when a linked Jira issue’s due date or status changes. Reopen the dashboard or commitment to see current results. This version sends no notifications.
+
 | Capability | What to look for |
 | --- | --- |
 | **Commitments and dashboard** | Record a promise with its date, source link, excerpt, and Jira issues. Filter active commitments by On track, At risk, Overdue, or Needs review. |
@@ -31,16 +33,29 @@ A delivery date can move in Jira while the customer promise stays buried in a do
 | **Mitigation** | The owner reviews a draft and explicitly confirms creation of one Jira Task per commitment. |
 | **Rovo and MCP** | Ask which commitments are at risk, why a commitment has its status, or which commitments an issue may affect. All three tools are read-only. |
 
+## Deployment and availability
+
+**RippleGuard v2.1.0** is deployed to Forge production. Jira sharing is enabled for external site admins through the installation link provided in the Codegeist submission.
+
+The [demo](#watch-the-demo) was recorded on a Forge development site. Version 2.1.0 keeps the same workflow and adds clearer form guidance, validation and instructions for empty views.
+
+All 27 [automated tests](#automated-tests) passed for this release. Installation by an independent Jira admin and verification with a restricted user are still pending.
+
 ## Judge walkthrough
 
-Use a Jira Cloud site and a Jira project with the **Task** issue type. A Jira admin needs the production Forge installation link from the maintainer. Open **Apps → RippleGuard** in Jira after installation.
+Have a Jira Cloud site admin install the app using the Forge link in the submission. Use a test project where you can view and create standard **Task** issues and change their due dates. The core test only needs Jira. Use fictional data because people who can view all linked issues can read the recorded excerpt.
 
-1. Create a test Task due 10 days from today. Record a promise to deliver in 20 days, use the Task URL as the source, and paste a short fictional promise as the excerpt. Link the Task and save. The commitment should be **On track**.
-2. Change the Task due date to 30 days from today. Reopen the commitment. It should show **At risk**, the linked issue, and both dates. The Jira issue's **RippleGuard** panel should show the commitment.
-3. Choose **View impact** to see the explicit link. A suggested dependency appears separately if Teamwork Graph returns one.
-4. Choose **Create mitigation Jira issue**, review the draft, and confirm. Reopen the commitment to see the existing mitigation link. This step requires Jira's **Create Issues** permission.
-5. On a Rovo-enabled site, open **Ask Rovo → Agent selector → Browse agents → RippleGuard Impact Agent** and ask “Which of my accessible commitments are at risk?” Then ask why the demo promise is at risk.
-6. To try external MCP, follow the [setup below](#external-mcp).
+1. Create an open Jira Task called **Roll out single sign-on**, due **10 days from today**. Copy its URL and key.
+2. Open **Apps → RippleGuard → New commitment**. Enter **Enterprise SSO for Acme**, customer **Acme**, and a promised date **20 days from today**. Use the Task URL as the source and paste “Acme staff will have single sign-on by the agreed launch date.” Under **Linked Jira issues**, paste the key and choose **Add**, then **Save commitment**. Expect **On track**.
+3. Optionally repeat for **Globex** using the same Task, changing the customer name throughout and promising delivery **40 days from today**.
+4. Move the Jira Task’s due date to **30 days from today**. Reopen the Impact Dashboard. **Acme is At risk** while **Globex stays On track**. Open Acme to compare both dates. On the Jira Task, the **RippleGuard** panel shows the linked promises.
+5. As Acme’s owner, choose **Create mitigation Jira issue** to review the draft. **Confirm create issue** creates a real Jira Task. Reopen the commitment to see the existing Task link.
+
+### Optional integration checks
+
+- **Teamwork Graph** — Link another issue to the Task in Jira only. After indexing, choose **View impact** in RippleGuard. If Graph returns that issue, it appears as **Graph-suggested context** and leaves the risk unchanged.
+- **Rovo** — On a Rovo-enabled site, open **Ask Rovo → Agent selector → Browse agents → RippleGuard Impact Agent**. Ask “Why is Enterprise SSO for Acme at risk?” Then ask the agent to change the due date. It should decline.
+- **MCP** — Follow the [external MCP setup](#external-mcp).
 
 ### External MCP
 
@@ -48,8 +63,6 @@ Use a Jira Cloud site and a Jira project with the **Task** issue type. A Jira ad
 2. Add `https://mcp.atlassian.com/forge/ad4d4803-cf2d-444f-a50a-7fa8fba7c4fa` to a client that supports remote MCP with OAuth. If you registered your own copy, substitute its Forge app UUID.
 3. Choose the test site on Atlassian's consent screen. Use the Jira account whose access you want to test.
 4. List the tools and try `list-at-risk-commitments`, `get-commitment-evidence`, and `preview-issue-impact`. Names may include the Forge environment suffix.
-
-The recorded demo uses a Forge development installation. Production version 2.0.0 is deployed. For judge installation, the maintainer enables Jira sharing in the Developer Console and verifies the installation link with a separate Jira admin. Sharing-link verification, independent admin installation, and restricted-user verification are pending. [Forge distribution guide](https://developer.atlassian.com/platform/forge/distribute-your-apps/#start-sharing-your-app)
 
 ## Run from source
 
@@ -64,7 +77,13 @@ npm ci
 npm run check
 ```
 
-`npm ci` installs both the backend and frontend dependencies from their lockfiles. `npm run check` runs TypeScript, frontend and backend lint, Forge lint, and the production UI build.
+`npm ci` installs both the backend and frontend dependencies from their lockfiles. `npm run check` runs TypeScript checks, the automated tests, frontend and backend lint, Forge lint, and the production UI build.
+
+### Automated tests
+
+Run `npm test` with Node.js 24 after installing dependencies. This runs the [test suite](tests/) without Forge credentials or a Jira site. It covers form and server validation, issue visibility, customer-specific risk and UTC dates, repeated Jira events, and mitigation confirmation and retries. The service tests simulate Jira and storage calls. Use the [judge walkthrough](#judge-walkthrough) to check the installed app.
+
+### Deploy from source
 
 Repository contributors can deploy the registered app as-is. To deploy an independent copy with your own Forge account, run `forge register` once from the repository root. It assigns a new app ID to your local manifest. Use that ID for your own deployments and MCP URL.
 
