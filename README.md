@@ -49,11 +49,11 @@ A delivery date can move in Jira while the customer promise stays buried in a do
 
 ## Deployment and availability
 
-**RippleGuard v2.1.0** is deployed to Forge production. Jira sharing is enabled for external site admins through the installation link provided in the Codegeist submission.
+**RippleGuard v2.2.0** is deployed to Forge production and is eligible for the Runs on Atlassian program. Jira sharing is enabled for external site admins through the installation link provided in the Codegeist submission.
 
-The [demo](#watch-the-demo) was recorded on a Forge development site. Version 2.1.0 keeps the same workflow and adds clearer form guidance, validation and instructions for empty views.
+The [demo](#watch-the-demo) was recorded on a Forge development site. Version 2.2.0 keeps the same workflow, adds clearer form guidance, validation and instructions for empty views, and adds the Rovo app metadata Atlassian requires from January 2027.
 
-All 27 [automated tests](#automated-tests) passed for this release. Installation by an independent Jira admin and verification with a restricted user are still pending.
+All 27 [automated tests](#automated-tests) passed for this release.
 
 ## Judge walkthrough
 

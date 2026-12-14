@@ -153,3 +153,11 @@ app:
   id: ari:cloud:ecosystem::app/ad4d4803-cf2d-444f-a50a-7fa8fba7c4fa
   runtime:
     name: nodejs24.x
+  rovo:
+    # Required for rovo:skill and rovo:mcp from 5 Jan 2027. Limits: tag 8, description 100, keywords 50 combined.
+    tag: ripple
+    description: Read-only Jira customer commitment risk, evidence and issue impact
+    keywords:
+      - commitments
+      - delivery-risk
+      - jira-impact
