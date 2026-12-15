@@ -38,6 +38,19 @@ const EMPTY: FormValues = {
   issues: [],
 }
 
+/** Sample promise for first-time users; source link and issues stay for the user to add. */
+function exampleValues(): FormValues {
+  const promised = new Date()
+  promised.setUTCDate(promised.getUTCDate() + 20)
+  return {
+    ...EMPTY,
+    title: 'Enterprise SSO for Acme',
+    customerLabel: 'Acme',
+    promisedDate: promised.toISOString().slice(0, 10),
+    evidenceExcerpt: 'Acme staff will have single sign-on by the agreed launch date.',
+  }
+}
+
 function fromDetail(detail: CommitmentDetail): FormValues {
   return {
     title: detail.title,
@@ -210,6 +223,26 @@ function CommitmentForm({ mode, id, initial, backTo, backLabel }: CommitmentForm
       />
 
       <form id={formId} onSubmit={onSubmit} noValidate className="flex max-w-3xl flex-col gap-6 rounded-xl border bg-card p-6">
+        {mode === 'create' ? (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-dashed p-4">
+            <p className="text-sm text-muted-foreground">
+              Trying RippleGuard? Fill a sample promise due in 20 days, then paste the link to one of your Jira issues.
+            </p>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={submitting}
+              onClick={() => {
+                setValues((prev) => ({ ...exampleValues(), sourceUrl: prev.sourceUrl, issues: prev.issues }))
+                setFieldErrors({})
+              }}
+            >
+              Fill example
+            </Button>
+          </div>
+        ) : null}
+
         {formError ? (
           <Alert variant="destructive">
             <AlertTitle>{errorTitle(formError)}</AlertTitle>
@@ -282,6 +315,11 @@ function CommitmentForm({ mode, id, initial, backTo, backLabel }: CommitmentForm
               inputMode="url"
               value={values.sourceUrl}
               onChange={(e) => set('sourceUrl', e.target.value)}
+              onBlur={() => {
+                // A Jira issue link is usually also the work to link: offer it in the issue picker.
+                const url = values.sourceUrl.trim()
+                if (url.includes('/browse/') && values.issues.length === 0 && !issueQuery.trim()) setIssueQuery(url)
+              }}
               placeholder={host ? `https://${host}/browse/PROJ-123` : 'https://…'}
               autoComplete="off"
             />

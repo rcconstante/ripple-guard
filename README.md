@@ -52,9 +52,9 @@ A delivery date can move in Jira while the customer promise stays buried in a do
 
 ## Deployment and availability
 
-**RippleGuard v2.2.0** is deployed to Forge production and is eligible for the Runs on Atlassian program. Jira sharing is enabled for external site admins through the installation link provided in the Codegeist submission.
+**RippleGuard v2.3.0** is deployed to Forge production and is eligible for the Runs on Atlassian program. Jira sharing is enabled for external site admins through the installation link provided in the Codegeist submission.
 
-The [demo](#watch-the-demo) was recorded on a Forge development site. Version 2.2.0 keeps the same workflow, adds clearer form guidance, validation and instructions for empty views, and adds the Rovo app metadata Atlassian requires from January 2027.
+The [demo](#watch-the-demo) was recorded on a Forge development site. Version 2.3.0 keeps the same workflow and adds clearer form guidance, validation, instructions for empty views, a **Fill example** button on the new-commitment form, and the Rovo app metadata Atlassian requires from January 2027.
 
 All 27 [automated tests](#automated-tests) passed for this release.
 
@@ -63,7 +63,7 @@ All 27 [automated tests](#automated-tests) passed for this release.
 Have a Jira Cloud site admin install the app using the Forge link in the submission. Use a test project where you can view and create standard **Task** issues and change their due dates. The core test only needs Jira. Use fictional data because people who can view all linked issues can read the recorded excerpt.
 
 1. Create an open Jira Task called **Roll out single sign-on**, due **10 days from today**. Copy its URL and key.
-2. Open **Apps → RippleGuard → New commitment**. Enter **Enterprise SSO for Acme**, customer **Acme**, and a promised date **20 days from today**. Use the Task URL as the source and paste “Acme staff will have single sign-on by the agreed launch date.” Under **Linked Jira issues**, paste the key and choose **Add**, then **Save commitment**. Expect **On track**.
+2. Open **Apps → RippleGuard → New commitment** and choose **Fill example**. It enters **Enterprise SSO for Acme**, customer **Acme**, a promised date **20 days from today** and a sample excerpt. Paste the Task URL as the source; RippleGuard copies it into **Linked Jira issues**. Choose **Add**, then **Save commitment**. Expect **On track**.
 3. Optionally repeat for **Globex** using the same Task, changing the customer name throughout and promising delivery **40 days from today**.
 4. Move the Jira Task’s due date to **30 days from today**. Reopen the Impact Dashboard. **Acme is At risk** while **Globex stays On track**. Open Acme to compare both dates. On the Jira Task, the **RippleGuard** panel shows the linked promises.
 5. As Acme’s owner, choose **Create mitigation Jira issue** to review the draft. **Confirm create issue** creates a real Jira Task. Reopen the commitment to see the existing Task link.
