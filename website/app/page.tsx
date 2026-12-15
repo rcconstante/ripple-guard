@@ -39,7 +39,27 @@ function Brand() {
   );
 }
 
-export default function Home() {
+async function getStars(): Promise<number | null> {
+  try {
+    const res = await fetch("https://api.github.com/repos/rcconstante/ripple-guard", {
+      headers: { Accept: "application/vnd.github+json" },
+      next: { revalidate: 3600 },
+    });
+    if (!res.ok) return null;
+    const { stargazers_count } = (await res.json()) as { stargazers_count?: number };
+    return typeof stargazers_count === "number" ? stargazers_count : null;
+  } catch {
+    return null; // the page still renders without the count
+  }
+}
+
+function Stars({ count }: { count: number | null }) {
+  if (count === null) return null;
+  return <span aria-label={`${count} GitHub stars`}>★ {count}</span>;
+}
+
+export default async function Home() {
+  const stars = await getStars();
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
@@ -51,7 +71,7 @@ export default function Home() {
             <a href="#features">Features</a>
             <a href="#workflow">Workflow</a>
           </nav>
-          <a className="button button-small button-quiet" href={repository}><Icon name="github" /> GitHub</a>
+          <a className="button button-small button-quiet" href={repository}><Icon name="github" /> GitHub <Stars count={stars} /></a>
         </div>
       </header>
 
@@ -64,7 +84,7 @@ export default function Home() {
               <p className="hero-description">RippleGuard connects customer promises to Jira work, so when a deadline moves, you can see what’s at risk and why.</p>
               <div className="actions">
                 <a className="button button-primary" href="#demo"><Icon name="play" /> Watch the demo</a>
-                <a className="button button-outline" href={repository}><Icon name="github" /> View on GitHub</a>
+                <a className="button button-outline" href={repository}><Icon name="github" /> View on GitHub <Stars count={stars} /></a>
               </div>
               <ul className="hero-tags" aria-label="Highlights">
                 <li><Icon name="graph" /> Impact analysis</li>

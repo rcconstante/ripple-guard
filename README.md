@@ -4,6 +4,9 @@
   <p><strong>See which customer promises are at risk when Jira work changes.</strong></p>
   <p>Atlassian Codegeist 2026 · Apps for Business Teams</p>
   <p>
+    <a href="https://github.com/rcconstante/ripple-guard/stargazers"><img src="https://img.shields.io/github/stars/rcconstante/ripple-guard?style=social" alt="GitHub stars"></a>
+  </p>
+  <p>
     <img src="https://img.shields.io/badge/Forge-0052CC?logo=atlassian&logoColor=white" alt="Atlassian Forge">
     <img src="https://img.shields.io/badge/Jira_Cloud-0052CC?logo=jira&logoColor=white" alt="Jira Cloud">
     <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
